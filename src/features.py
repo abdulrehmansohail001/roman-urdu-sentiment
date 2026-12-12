@@ -8,6 +8,14 @@ from clean import tokenize
 LABELS = ["Negative", "Neutral", "Positive"]
 
 
+def add_bigrams(tok):
+    """Wrap a tokenizer so it also returns word pairs like 'baat_nhi'."""
+    def wrapped(text):
+        words = tok(text)
+        return words + [a + "_" + b for a, b in zip(words, words[1:])]
+    return wrapped
+
+
 def load(path):
     with open(path, encoding="utf-8", newline="") as f:
         rows = list(csv.reader(f))

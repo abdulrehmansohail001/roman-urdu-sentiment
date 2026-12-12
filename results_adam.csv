@@ -1,0 +1,8 @@
+setting,model,accuracy,macro_f1
+majority baseline,-,0.4366,0.2026
+no normalization,Naive Bayes,0.6274,0.6229
+no normalization,Logistic Regression (Adam),0.6456,0.6299
+dictionary,Naive Bayes,0.6307,0.6253
+dictionary,Logistic Regression (Adam),0.6458,0.6297
+dictionary + edit distance,Naive Bayes,0.6320,0.6272
+dictionary + edit distance,Logistic Regression (Adam),0.6438,0.6272

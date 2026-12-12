@@ -6,3 +6,7 @@ dictionary,Naive Bayes,0.6307,0.6253
 dictionary,Logistic Regression (Adam),0.6458,0.6297
 dictionary + edit distance,Naive Bayes,0.6320,0.6272
 dictionary + edit distance,Logistic Regression (Adam),0.6438,0.6272
+"dictionary, 8000 words",Naive Bayes,0.6343,0.6295
+"dictionary, 8000 words",Logistic Regression (Adam),0.6502,0.6341
+"dictionary + bigrams, 8000 words",Naive Bayes,0.6292,0.6260
+"dictionary + bigrams, 8000 words",Logistic Regression (Adam),0.6392,0.6255
