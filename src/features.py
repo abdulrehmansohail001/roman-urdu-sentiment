@@ -16,16 +16,16 @@ def load(path):
     return texts, y
 
 
-def build_vocab(texts, max_words=5000, min_count=2):
-    counts = Counter(w for t in texts for w in tokenize(t))
+def build_vocab(texts, max_words=5000, min_count=2, tok=tokenize):
+    counts = Counter(w for t in texts for w in tok(t))
     common = [w for w, c in counts.most_common(max_words) if c >= min_count]
     return {w: i for i, w in enumerate(common)}
 
 
-def vectorize(texts, vocab):
+def vectorize(texts, vocab, tok=tokenize):
     X = np.zeros((len(texts), len(vocab)), dtype=np.float32)
     for row, t in enumerate(texts):
-        for w in tokenize(t):
+        for w in tok(t):
             if w in vocab:
                 X[row, vocab[w]] += 1
     return X
