@@ -12,7 +12,9 @@ texts, y = load("data/train.csv")
 norm = Normalizer()  # dictionary normalization
 vocab = build_vocab(texts, tok=norm)
 X = binary(vectorize(texts, vocab, tok=norm))
-model = LogisticRegression(l2=1e-5).fit(X, y, verbose=True)
+model = LogisticRegression(lr=0.02, epochs=100, l2=1e-4, optimizer="adam").fit(
+    X, y, verbose=True
+)
 
 os.makedirs("model", exist_ok=True)
 np.savez("model/lr.npz", W=model.W, b=model.b)

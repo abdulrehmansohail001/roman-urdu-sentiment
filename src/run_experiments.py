@@ -42,13 +42,13 @@ for name, norm in modes.items():
     rows.append((name, "Naive Bayes", *scores(y_test, nb.predict(X_test))))
     print("  Naive Bayes done")
 
-    lr = LogisticRegression(l2=1e-5).fit(binary(X), y)
-    rows.append((name, "Logistic Regression", *scores(y_test, lr.predict(binary(X_test)))))
+    lr = LogisticRegression(lr=0.02, epochs=100, l2=1e-4, optimizer="adam").fit(binary(X), y)
+    rows.append((name, "Logistic Regression (Adam)", *scores(y_test, lr.predict(binary(X_test)))))
     print("  Logistic Regression done")
 
-print(f"\n{'setting':<28}{'model':<22}{'accuracy':>10}{'macro F1':>10}")
+print(f"\n{'setting':<28}{'model':<28}{'accuracy':>10}{'macro F1':>10}")
 for name, model, acc, f1 in rows:
-    print(f"{name:<28}{model:<22}{acc:>10.3f}{f1:>10.3f}")
+    print(f"{name:<28}{model:<28}{acc:>10.3f}{f1:>10.3f}")
 
 with open("results.csv", "w", newline="") as f:
     w = csv.writer(f)

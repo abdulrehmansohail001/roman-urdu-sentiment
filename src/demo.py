@@ -7,4 +7,7 @@ while True:
     if not text:
         break
     label, probs = p.predict(text)
+    if label == "Unknown":
+        print("Unknown | none of these words appear in the model's vocabulary")
+        continue
     print(label, "|", "  ".join(f"{k} {v:.0%}" for k, v in probs.items()))

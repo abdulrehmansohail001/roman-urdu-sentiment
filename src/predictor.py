@@ -21,4 +21,7 @@ class Predictor:
             if w in self.vocab:
                 x[0, self.vocab[w]] = 1
         p = softmax(x @ self.W + self.b)[0]
-        return LABELS[int(p.argmax())], {l: float(v) for l, v in zip(LABELS, p)}
+        probs = {l: float(v) for l, v in zip(LABELS, p)}
+        if x.sum() == 0:  # no word of the comment is known to the model
+            return "Unknown", probs
+        return LABELS[int(p.argmax())], probs
