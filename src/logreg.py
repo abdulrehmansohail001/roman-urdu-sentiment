@@ -11,7 +11,7 @@ def softmax(scores):
 
 
 class LogisticRegression:
-    def __init__(self, lr=2.0, epochs=300, l2=1e-4):
+    def __init__(self, lr=2.0, epochs=800, l2=1e-4):
         self.lr = lr
         self.epochs = epochs
         self.l2 = l2  # regularization strength
@@ -54,7 +54,7 @@ if __name__ == "__main__":
     X_fit = binary(vectorize(texts[:cut], vocab))
     X_val = binary(vectorize(texts[cut:], vocab))
     best_l2, best_acc = None, -1
-    for l2 in [1e-5, 1e-4, 1e-3]:
+    for l2 in [1e-5, 1e-3]:
         model = LogisticRegression(l2=l2).fit(X_fit, y[:cut])
         acc = accuracy(y[cut:], model.predict(X_val))
         print(f"l2={l2}: validation accuracy {acc:.3f}")
