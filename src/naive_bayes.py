@@ -1,5 +1,5 @@
 import numpy as np
-
+from metrics import report
 from features import LABELS, build_vocab, load, vectorize
 
 
@@ -33,7 +33,7 @@ if __name__ == "__main__":
     X_fit = vectorize(texts[:cut], vocab)
     X_val = vectorize(texts[cut:], vocab)
     best_alpha, best_acc = None, -1
-    for alpha in [0.1, 0.3, 0.5, 1.0, 2.0]:
+    for alpha in [0.1, 0.3, 0.5, 1.0, 2.0, 5.0, 10.0]:
         acc = accuracy(y[cut:], NaiveBayes(alpha).fit(X_fit, y[:cut]).predict(X_val))
         print(f"alpha={alpha}: validation accuracy {acc:.3f}")
         if acc > best_acc:
@@ -47,3 +47,4 @@ if __name__ == "__main__":
     print(f"best alpha: {best_alpha}")
     print(f"test accuracy: {accuracy(y_test, pred):.3f}")
     print(f"baseline accuracy: {baseline:.3f}")
+    report(y_test, pred)
