@@ -11,23 +11,29 @@ def softmax(scores):
 
 
 class LogisticRegression:
-    def __init__(self, lr=2.0, epochs=800, l2=1e-4, optimizer="gd"):
+    def __init__(self, lr=2.0, epochs=800, l2=1e-4, optimizer="gd", class_weight=None):
         self.lr = lr
         self.epochs = epochs
         self.l2 = l2  # regularization strength
         self.optimizer = optimizer  # "gd" = plain gradient descent, "adam"
+        self.class_weight = class_weight  # None, or "balanced"
 
     def fit(self, X, y, verbose=False):
         n, d = X.shape
         k = len(LABELS)
         Y = np.eye(k, dtype=np.float32)[y]          # one-hot labels
+        if self.class_weight == "balanced":
+            counts = np.bincount(y, minlength=k)
+            w = (n / (k * counts))[y].astype(np.float32)  # rarer classes count more
+        else:
+            w = np.ones(n, dtype=np.float32)
         self.W = np.zeros((d, k), dtype=np.float32)
         self.b = np.zeros(k, dtype=np.float32)
         mW, vW = np.zeros_like(self.W), np.zeros_like(self.W)  # Adam memory
         mb, vb = np.zeros_like(self.b), np.zeros_like(self.b)
         for epoch in range(1, self.epochs + 1):
             P = softmax(X @ self.W + self.b)
-            error = P - Y
+            error = (P - Y) * w[:, None]
             gW = X.T @ error / n + self.l2 * self.W
             gb = error.mean(axis=0)
             if self.optimizer == "adam":

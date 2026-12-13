@@ -1,0 +1,3 @@
+setting,accuracy,macro_f1,negative_recall
+normal loss,0.6502,0.6341,0.5208
+balanced classes,0.6507,0.6422,0.5939
