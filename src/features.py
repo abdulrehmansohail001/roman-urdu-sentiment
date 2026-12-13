@@ -16,6 +16,38 @@ def add_bigrams(tok):
     return wrapped
 
 
+def add_char_ngrams(tok, n=3):
+    """Wrap a tokenizer so it also returns letter groups, e.g. '#ach' for acha."""
+    def wrapped(text):
+        words = tok(text)
+        grams = []
+        for w in words:
+            padded = f"<{w}>"
+            grams += ["#" + padded[i:i + n] for i in range(len(padded) - n + 1)]
+        return words + grams
+    return wrapped
+
+
+NEGATE_BEFORE = {"nahi"}       # "acha nahi": the negator comes after the word
+NEGATE_AFTER = {"na", "mat"}   # "mat karo": the negator comes before the word
+
+
+def add_negation(tok):
+    """Wrap a tokenizer so words near a negator become 'not_<word>'."""
+    def wrapped(text):
+        words = tok(text)
+        out = list(words)
+        for i, w in enumerate(words):
+            if w in NEGATE_BEFORE:
+                for j in range(max(0, i - 2), i):
+                    out[j] = "not_" + words[j]
+            elif w in NEGATE_AFTER:
+                for j in range(i + 1, min(len(words), i + 3)):
+                    out[j] = "not_" + words[j]
+        return out
+    return wrapped
+
+
 def load(path):
     with open(path, encoding="utf-8", newline="") as f:
         rows = list(csv.reader(f))
