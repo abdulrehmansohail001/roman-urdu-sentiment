@@ -25,3 +25,19 @@ class Predictor:
         if x.sum() == 0:  # no word of the comment is known to the model
             return "Unknown", probs
         return LABELS[int(p.argmax())], probs
+
+    def explain(self, text):
+        """Like predict, plus the words the model used and the ones that pushed the result."""
+        words = list(dict.fromkeys(self.norm(text)))          # unique, in order
+        known = [w for w in words if w in self.vocab]
+        unknown = [w for w in words if w not in self.vocab]
+        label, probs = self.predict(text)
+        support = []
+        if label != "Unknown":
+            k = LABELS.index(label)
+            others = [j for j in range(len(LABELS)) if j != k]
+            scored = [(w, float(self.W[self.vocab[w], k] - self.W[self.vocab[w], others].mean()))
+                      for w in known]
+            scored.sort(key=lambda t: -t[1])
+            support = [w for w, sc in scored if sc > 0][:3]
+        return label, probs, known, unknown, support
