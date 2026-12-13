@@ -27,17 +27,22 @@ class Predictor:
         return LABELS[int(p.argmax())], probs
 
     def explain(self, text):
-        """Like predict, plus the words the model used and the ones that pushed the result."""
+        """Like predict, plus the words that pushed the result and a per-word breakdown."""
         words = list(dict.fromkeys(self.norm(text)))          # unique, in order
-        known = [w for w in words if w in self.vocab]
-        unknown = [w for w in words if w not in self.vocab]
         label, probs = self.predict(text)
         support = []
         if label != "Unknown":
             k = LABELS.index(label)
             others = [j for j in range(len(LABELS)) if j != k]
             scored = [(w, float(self.W[self.vocab[w], k] - self.W[self.vocab[w], others].mean()))
-                      for w in known]
+                      for w in words if w in self.vocab]
             scored.sort(key=lambda t: -t[1])
             support = [w for w, sc in scored if sc > 0][:3]
-        return label, probs, known, unknown, support
+        rows = []  # what each word alone points to: its three learned weights as percentages
+        for w in words[:30]:
+            if w in self.vocab:
+                p = softmax(self.W[self.vocab[w]][None, :])[0]
+                rows.append((w, {l: float(v) for l, v in zip(LABELS, p)}))
+            else:
+                rows.append((w, None))
+        return label, probs, support, rows
